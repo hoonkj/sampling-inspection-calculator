@@ -1,0 +1,154 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>샘플링 검사 및 OC 곡선 계산기 | Quality Engineering Tools</title><meta name="description" content="계수형 단일 샘플링 검사의 합격확률, 생산자·소비자 위험 및 OC 곡선을 분석합니다."><link rel="canonical" href="https://hoonkj.github.io/sampling-inspection-calculator/"><link rel="alternate" hreflang="ko" href="https://hoonkj.github.io/sampling-inspection-calculator/"><link rel="alternate" hreflang="en" href="https://hoonkj.github.io/sampling-inspection-calculator/en.html"><style>*{box-sizing:border-box}:root{--navy:#123347;--ink:#203b4b;--muted:#597080;--teal:#086b69;--line:#dbe6e9;--bg:#f1f6f7}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Malgun Gothic",sans-serif}header{background:var(--navy);color:#fff;padding:27px 20px 34px}.wrap,main{max-width:1180px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{color:#b6e3df;font-size:12px;font-weight:700;letter-spacing:1.7px}.lang{color:#fff;border:1px solid #7aa2ad;text-decoration:none;border-radius:8px;padding:7px 13px;font-size:13px}h1{font-size:clamp(26px,4vw,40px);line-height:1.2;letter-spacing:-.65px;margin:12px 0 9px}header p{margin:0;color:#d4e7eb}main{padding:20px 18px 30px}.layout{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);gap:17px;align-items:start}.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px;box-shadow:0 4px 18px #12334708}h2{font-size:20px;margin:0 0 15px}h3{font-size:15px;color:var(--teal);margin:15px 0 9px}label{display:block;font-size:13px;font-weight:650;margin:0 0 5px}input,select,button{font:inherit}input,select{width:100%;min-width:0;border:1px solid #b7c9d0;background:#fff;color:var(--ink);border-radius:8px;padding:10px}input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #80c5c0;outline-offset:2px}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.full{grid-column:1/-1}.hint{font-size:12px;color:var(--muted);margin:8px 0 12px}button{cursor:pointer;background:white;border:1px solid #b7c9d0;border-radius:8px;padding:10px 13px;font-weight:650;color:var(--ink)}button.primary{background:var(--teal);border-color:var(--teal);color:white;flex:1}button:hover{filter:brightness(.97)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.metric{min-width:0;background:#e9f5f2;border:1px solid #daeae5;border-radius:11px;padding:13px}.metric small{color:#476775;font-size:12px}.metric strong{display:block;font-size:clamp(23px,3.6vw,34px);color:var(--teal);line-height:1.18;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;margin:6px 0}.metric .sub{font-size:12px;color:var(--muted)}.decision{border:1px solid #dce6e9;border-radius:10px;padding:13px;margin:0 0 12px;background:#f1f6f7}.decision strong{display:block;font-size:24px;line-height:1.2;margin:4px 0}.decision.good{background:#e9f5f2;color:#12664e;border-color:#d1e9df}.decision.bad{background:#fff0ed;color:#9c3c2a;border-color:#f3d6cd}.notice,.error{background:#fff4e4;color:#775020;padding:10px 12px;border-radius:8px;font-size:13px;margin:10px 0}.error{background:#fcebe7;color:#8f2d21}.chartwrap{position:relative}canvas{display:block;width:100%;height:300px;max-width:100%;margin-top:8px}.chartkey{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;color:var(--muted);font-size:12px}.chartkey i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:12px;min-width:520px}th,td{text-align:right;padding:8px 5px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}th{color:#466775}.notes li{color:#405867;margin:7px 0;font-size:14px}.notes ul{padding-left:21px}.notes a{color:var(--teal)}.footer{text-align:center;font-size:12px;color:var(--muted);padding:0 20px 18px}#status{font-size:12px;color:var(--teal);min-height:15px}[hidden]{display:none!important}@media(max-width:830px){.layout{grid-template-columns:1fr}header{padding:22px 16px 26px}main{padding:14px 10px}.panel{padding:16px}}@media(max-width:380px){.grid2{grid-template-columns:1fr}canvas{height:265px}}@media print{body{background:white}header{background:white;color:var(--navy);padding:8px 0}header p,.brand{color:var(--ink)}.lang,.actions,.footer,#status,#sl-ga4-panel,#sl-ga4-settings-wrap{display:none!important}.layout{display:block}.panel{box-shadow:none;break-inside:avoid}main{padding:0}canvas{height:250px}}</style><style id="sl-ga4-css">
+#sl-ga4-panel {position:fixed;z-index:2147483000;bottom:16px;right:16px;width:min(420px,calc(100vw - 32px));box-sizing:border-box;padding:18px;background:#fff;color:#203646;border:1px solid #c6d4db;border-radius:12px;box-shadow:0 4px 24px #14394e26;font:14px/1.55 system-ui,sans-serif;text-align:left}
+#sl-ga4-panel[hidden]{display:none!important}
+#sl-ga4-panel p{margin:8px 0 12px;color:#405763;font:inherit}
+#sl-ga4-panel strong{font-size:16px}
+#sl-ga4-panel a{color:#17676b;text-decoration:underline}
+#sl-ga4-panel button,#sl-ga4-settings{cursor:pointer;font:inherit;border:1px solid #b9cbd0;border-radius:8px;background:#fff;color:#14394e;padding:9px 14px;min-height:38px;width:auto;max-width:100%;margin:0;box-sizing:border-box}
+#sl-ga4-panel button#sl-ga4-yes{background:#146b70;color:white;border-color:#146b70}
+#sl-ga4-buttons{display:flex;gap:8px;flex-wrap:wrap}
+#sl-ga4-settings-wrap{text-align:center;padding:10px 16px 24px}
+#sl-ga4-settings{font-size:12px}
+@media print{#sl-ga4-panel,#sl-ga4-settings-wrap{display:none!important}}
+</style></head><body>
+<header><div class="wrap"><div class="top"><span class="brand">QUALITY ENGINEERING TOOLS</span><a class="lang" href="./en.html" data-t="lang">English</a></div><h1 data-t="title">샘플링 검사 및 OC 곡선 계산기</h1><p data-t="desc">계수형 단일 샘플링 검사의 합격확률, 생산자·소비자 위험 및 OC 곡선을 분석합니다.</p></div></header><main><div class="layout"><section class="panel"><h2 data-t="plan">검사 계획 입력</h2><form id="form" novalidate><label for="model" data-t="model">확률 모델</label><select id="model"><option value="hyp" data-t="hyp">초기하분포 (유한 로트·비복원)</option><option value="bin" data-t="bin">이항분포 (독립 시행)</option></select><p class="hint" data-t="modelNote">유한 로트에서 비복원 무작위 추출은 초기하분포를 사용하세요. 이항분포는 독립적인 불량 여부 또는 충분히 큰 로트의 근사입니다.</p><div class="grid2"><div><label for="N" data-t="lot">로트 크기 N</label><input id="N" type="number" min="1" max="1000000" step="1" value="1000"></div><div><label for="n" data-t="sample">표본 수 n</label><input id="n" type="number" min="1" max="10000" step="1" value="80"></div><div><label for="ac" data-t="accept">합격 판정 수 Ac</label><input id="ac" type="number" min="0" step="1" value="2"></div><div><label for="d" data-t="observed">표본 부적합품 수 d</label><input id="d" type="number" min="0" step="1" value="1"></div></div><p class="hint" data-t="obsNote">부적합품 개수를 입력하세요. 한 제품에 여러 결함이 있더라도 부적합품 하나로 집계합니다.</p><h3 data-t="points">품질 수준 (%)</h3><div class="grid2"><div class="full"><label for="p" data-t="p">평가할 부적합품률</label><input id="p" type="number" min="0" max="100" step="any" value="2"></div><div><label for="aql" data-t="aql">AQL (참고 품질 수준)</label><input id="aql" type="number" min="0" max="100" step="any" value="1"></div><div><label for="lq" data-t="lq">LQ / LTPD (한계 품질 수준)</label><input id="lq" type="number" min="0" max="100" step="any" value="5"></div><div class="full"><label for="max" data-t="max">OC 곡선 가로축 최대 (%)</label><input id="max" type="number" min="0.01" max="100" step="any" value="12"></div></div><p class="hint" data-t="riskNote">AQL과 LQ는 사용자가 지정하는 품질 수준입니다. 자동으로 규격의 표본 수나 합격 수를 선정하지 않습니다.</p><div class="actions"><button class="primary" type="submit" data-t="calc">계산하기</button><button type="button" id="reset" data-t="reset">예시값 복원</button></div><p class="error" role="alert" id="error" hidden></p></form></section>
+<section class="panel"><h2 data-t="results">검사 및 확률 분석</h2><div id="results" aria-live="polite"><div class="decision" id="decision"><small data-t="decision">실제 표본 판정</small><strong id="judgment"></strong><span id="decisionNote"></span></div><div class="grid2"><div class="metric full"><small data-t="pa">로트 합격확률 Pₐ</small><strong id="pa"></strong><div class="sub" id="pointnote"></div></div><div class="metric"><small data-t="producer">생산자 위험 α</small><strong id="alpha"></strong><div class="sub" data-t="prodNote">AQL에서 불합격할 확률</div></div><div class="metric"><small data-t="consumer">소비자 위험 β</small><strong id="beta"></strong><div class="sub" data-t="consNote">LQ에서 합격할 확률</div></div></div><p class="notice" id="notice" hidden></p><h3 data-t="curve">OC 곡선 (합격확률)</h3><div class="chartwrap"><canvas id="oc" role="img" aria-label="Operating characteristic curve"></canvas></div><div class="chartkey"><span><i style="background:#2876ac"></i>AQL</span><span><i style="background:#c47433"></i>LQ / LTPD</span><span><i style="background:#7045a0"></i><span data-t="est">평가 지점</span></span></div><p class="hint" data-t="curveNote">초기하분포는 입력 비율을 가장 가까운 정수 부적합품 수 D로 환산합니다. 곡선은 선택한 범위의 계산점 연결이며, 실제 유한 로트에서는 가능한 품질 수준이 이산적입니다.</p><div class="tablewrap"><table><thead><tr><th data-t="point">구분</th><th data-t="requested">입력 품질 수준</th><th data-t="used">적용 품질 수준</th><th data-t="defects">로트 부적합품 수 D</th><th data-t="paccept">합격확률</th><th data-t="preject">불합격확률</th></tr></thead><tbody id="points"></tbody></table></div><div class="actions"><button type="button" id="copy" data-t="copy">결과 복사</button><button type="button" id="csv" data-t="csv">결과·OC 곡선 CSV 저장</button><button type="button" id="print" data-t="print">인쇄 / PDF 저장</button><button type="button" id="link" data-t="link">주소 복사</button></div><p id="status" role="status"></p></div></section></div><section class="panel notes"><h2 data-t="rules">계산 기준 및 주의사항</h2><ul id="rules"></ul><a href="https://www.itl.nist.gov/div898/handbook/pmc/section2/pmc232.htm" target="_blank" rel="noopener noreferrer" data-t="reference">공식 참고: NIST OC 곡선 및 샘플링 검사</a></section></main><footer class="footer"><span data-t="auto">참고용 · 무료 · 회원가입 불필요</span><p data-t="privacy">검사 입력값과 분석 결과는 브라우저에서 처리되며 서버에 전송하지 않습니다. 방문 통계는 동의한 경우에만 수집됩니다.</p></footer><script>const T={"title": "샘플링 검사 및 OC 곡선 계산기", "desc": "계수형 단일 샘플링 검사의 합격확률, 생산자·소비자 위험 및 OC 곡선을 분석합니다.", "lang": "English", "plan": "검사 계획 입력", "model": "확률 모델", "bin": "이항분포 (독립 시행)", "hyp": "초기하분포 (유한 로트·비복원)", "modelNote": "유한 로트에서 비복원 무작위 추출은 초기하분포를 사용하세요. 이항분포는 독립적인 불량 여부 또는 충분히 큰 로트의 근사입니다.", "lot": "로트 크기 N", "sample": "표본 수 n", "accept": "합격 판정 수 Ac", "reject": "불합격 판정 수 Re", "observed": "표본 부적합품 수 d", "obsNote": "부적합품 개수를 입력하세요. 한 제품에 여러 결함이 있더라도 부적합품 하나로 집계합니다.", "points": "품질 수준 (%)", "p": "평가할 부적합품률", "aql": "AQL (참고 품질 수준)", "lq": "LQ / LTPD (한계 품질 수준)", "max": "OC 곡선 가로축 최대 (%)", "riskNote": "AQL과 LQ는 사용자가 지정하는 품질 수준입니다. 자동으로 규격의 표본 수나 합격 수를 선정하지 않습니다.", "calc": "계산하기", "reset": "예시값 복원", "results": "검사 및 확률 분석", "decision": "실제 표본 판정", "passed": "합격", "fail": "불합격", "pa": "로트 합격확률 Pₐ", "producer": "생산자 위험 α", "consumer": "소비자 위험 β", "prodNote": "AQL에서 불합격할 확률", "consNote": "LQ에서 합격할 확률", "actual": "적용 품질 수준", "curve": "OC 곡선 (합격확률)", "xaxis": "로트 부적합품률 (%)", "yaxis": "합격확률 (%)", "curveNote": "초기하분포는 입력 비율을 가장 가까운 정수 부적합품 수 D로 환산합니다. 곡선은 선택한 범위의 계산점 연결이며, 실제 유한 로트에서는 가능한 품질 수준이 이산적입니다.", "details": "계산 지점", "point": "구분", "requested": "입력 품질 수준", "used": "적용 품질 수준", "defects": "로트 부적합품 수 D", "paccept": "합격확률", "preject": "불합격확률", "copy": "결과 복사", "csv": "결과·OC 곡선 CSV 저장", "print": "인쇄 / PDF 저장", "link": "주소 복사", "rules": "계산 기준 및 주의사항", "reference": "공식 참고: NIST OC 곡선 및 샘플링 검사", "privacy": "검사 입력값과 분석 결과는 브라우저에서 처리되며 서버에 전송하지 않습니다. 방문 통계는 동의한 경우에만 수집됩니다.", "errorPlan": "N은 1~1,000,000, n은 1~10,000의 정수이며 n ≤ N이어야 합니다. Ac 및 d는 0~n의 정수여야 합니다.", "errorQuality": "품질 수준은 0~100%이며 AQL < LQ, OC 최대는 0보다 커야 합니다.", "errorMax": "OC 가로축 최대는 평가할 품질 수준과 AQL, LQ 이상이어야 합니다.", "noreject": "없음 (항상 합격)", "roundNote": "입력 비율과 적용 비율이 다를 수 있습니다. 유한 로트에서는 정수 D를 사용합니다.", "same": "AQL과 LQ가 동일한 부적합품 수로 환산되었습니다. 위험을 구분하려면 로트 크기 또는 품질 수준을 확인하세요.", "auto": "참고용 · 무료 · 회원가입 불필요", "done": "복사했습니다.", "badCopy": "복사할 수 없습니다. CSV 저장을 이용하세요.", "est": "평가 지점", "instructions": ["관측 표본 부적합품 수 d ≤ Ac이면 합격, d > Ac이면 불합격입니다. Ac = n이면 모든 가능한 표본이 합격합니다.", "이항분포: Pₐ = Σ(c=0…Ac) C(n,c)pᶜ(1−p)ⁿ⁻ᶜ. p는 부적합품의 확률입니다.", "초기하분포: Pₐ = Σ(c=0…Ac) C(D,c)C(N−D,n−c)/C(N,n). 가능한 범위의 항만 합산하며, D = round(Np)입니다.", "생산자 위험 α = 1 − Pₐ(AQL), 소비자 위험 β = Pₐ(LQ). 해당 품질 수준에서만 정의되는 위험이며 실제 불량률 추정이나 합격 보장을 의미하지 않습니다.", "무작위 표본, 정확한 검사 분류, 지정된 단일 샘플링 계획을 전제로 합니다. 다단계 검사, 전환 규칙, 계수형 검사표 선정 및 규격 적합성 판정은 제공하지 않습니다.", "ISO 2859-1 등의 검사표 또는 공식 AQL 표를 재현하지 않습니다. 계약, 적용 규격 및 승인된 샘플링 계획에서 N·n·Ac를 확인한 후 입력하세요."]};'use strict';
+const $=id=>document.getElementById(id),num=id=>$(id).value.trim()===''?NaN:Number($(id).value),integer=(v,min,max)=>Number.isInteger(v)&&v>=min&&v<=max;
+let lf=new Float64Array(2);
+function ensure(n){if(n<lf.length)return;let a=new Float64Array(n+1);a.set(lf);for(let i=lf.length;i<a.length;i++)a[i]=a[i-1]+Math.log(i);lf=a}
+const lc=(n,k)=>k<0||k>n?-Infinity:lf[n]-lf[k]-lf[n-k];
+function logadd(a,b){if(a===-Infinity)return b;if(b===-Infinity)return a;let m=Math.max(a,b);return m+Math.log1p(Math.exp(Math.min(a,b)-m))}
+function tail(lo,hi,logpmf){let s=-Infinity;for(let x=lo;x<=hi;x++)s=logadd(s,logpmf(x));return Math.min(1,Math.max(0,Math.exp(s)))}
+function probability(model,N,n,ac,p){
+ if(model==='bin'){
+  ensure(n);const point={D:null,used:p*100};if(ac>=n||p===0)return {...point,pa:1,pr:0};if(p===1)return {...point,pa:0,pr:1};
+  const lp=Math.log(p),lq=Math.log1p(-p),f=x=>lc(n,x)+x*lp+(n-x)*lq;
+  if(ac<n*p){let pa=tail(0,ac,f);return {...point,pa,pr:1-pa}}
+  let pr=tail(ac+1,n,f);return {...point,pa:1-pr,pr};
+ }
+ ensure(N);
+ const D=Math.round(N*p),used=100*D/N,low=Math.max(0,n-(N-D)),high=Math.min(n,D),point={D,used};
+ if(ac<low)return {...point,pa:0,pr:1};
+ if(ac>=high)return {...point,pa:1,pr:0};
+ const f=x=>lc(D,x)+lc(N-D,n-x)-lc(N,n);
+ if(ac<n*D/N){let pa=tail(low,ac,f);return {...point,pa,pr:1-pa}}
+ let pr=tail(ac+1,high,f);return {...point,pa:1-pr,pr};
+}
+function solve(v,makeCurve=true){
+ const {model,N,n,ac,d,p,aql,lq,max}=v;
+ if(!['bin','hyp'].includes(model)||!integer(N,1,1000000)||!integer(n,1,10000)||n>N||!integer(ac,0,n)||!integer(d,0,n))throw Error(T.errorPlan);
+ if(![p,aql,lq,max].every(x=>Number.isFinite(x)&&x>=0&&x<=100)||aql>=lq||max<=0)throw Error(T.errorQuality);
+ if(max<Math.max(p,aql,lq))throw Error(T.errorMax);
+ const get=x=>({...probability(model,N,n,ac,x/100),req:x});
+ const evalp=get(p),paql=get(aql),plq=get(lq),curve=[];
+ if(makeCurve){let seen=new Set();for(let i=0;i<=100;i++){let x=get(max*i/100),key=model==='hyp'?x.D:i;if(!seen.has(key)){curve.push(x);seen.add(key)}}}
+ return {...v,evalp,paql,plq,curve,alpha:paql.pr,beta:plq.pa,pass:d<=ac};
+}
+const pct=v=>v===null?'—':(v*100).toFixed(4).replace(/0+$/,'').replace(/\.$/,'')+'%';
+const qual=v=>v.toFixed(4).replace(/0+$/,'').replace(/\.$/,'')+'%';
+const make=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e};
+let last=null;
+function read(){return {model:$('model').value,N:num('N'),n:num('n'),ac:num('ac'),d:num('d'),p:num('p'),aql:num('aql'),lq:num('lq'),max:num('max')}}
+function render(r){
+ $('decision').className='decision '+(r.pass?'good':'bad');$('judgment').textContent=r.pass?T.passed:T.fail;
+ $('decisionNote').textContent='d = '+r.d+' · Ac = '+r.ac+' · Re = '+(r.ac===r.n?T.noreject:r.ac+1);
+ $('pa').textContent=pct(r.evalp.pa);$('alpha').textContent=pct(r.alpha);$('beta').textContent=pct(r.beta);
+ $('pointnote').textContent=T.actual+': '+qual(r.evalp.used)+(r.evalp.D===null?'':' (D = '+r.evalp.D+')');
+ const notes=[];if(r.model==='hyp'){notes.push(T.roundNote);if(r.paql.D===r.plq.D)notes.push(T.same)}if(r.ac===r.n)notes.push(T.noreject);
+ $('notice').hidden=!notes.length;$('notice').textContent=notes.join(' ');
+ $('points').replaceChildren();
+ for(const [name,pt] of [[T.est,r.evalp],['AQL',r.paql],['LQ / LTPD',r.plq]]){
+  const tr=make('tr');for(const v of [name,qual(pt.req),qual(pt.used),pt.D===null?'—':String(pt.D),pct(pt.pa),pct(pt.pr)])tr.append(make('td',v));$('points').append(tr);
+ }
+ draw();
+}
+function draw(){
+ if(!last||$('results').hidden)return;
+ const el=$('oc'),width=Math.max(230,Math.floor(el.clientWidth)),height=Math.max(240,Math.floor(el.clientHeight)),dpr=Math.min(window.devicePixelRatio||1,2);
+ el.width=width*dpr;el.height=height*dpr;let ctx=el.getContext('2d');ctx.scale(dpr,dpr);
+ const r=last,left=42,right=16,top=18,bottom=52,w=width-left-right,h=height-top-bottom;
+ // Include the rounded end-point, if the closest integer lies just beyond the requested axis.
+ const xMax=Math.max(r.max,...r.curve.map(pt=>pt.used),r.paql.used,r.plq.used,r.evalp.used);
+ const X=x=>left+w*x/xMax,Y=y=>top+h*(1-y);ctx.font='11px system-ui,sans-serif';
+ for(let i=0;i<=5;i++){let yy=Y(i/5);ctx.strokeStyle='#dce7e9';ctx.beginPath();ctx.moveTo(left,yy);ctx.lineTo(width-right,yy);ctx.stroke();ctx.fillStyle='#496475';ctx.textAlign='right';ctx.fillText((i*20)+'%',left-6,yy+4)}
+ for(let i=0;i<=5;i++){let xx=X(xMax*i/5);ctx.strokeStyle='#e6eef0';ctx.beginPath();ctx.moveTo(xx,top);ctx.lineTo(xx,height-bottom);ctx.stroke();ctx.fillStyle='#496475';ctx.textAlign='center';ctx.fillText((xMax*i/5).toFixed(xMax<1?2:xMax<10?1:0)+'%',xx,height-bottom+16)}
+ ctx.strokeStyle='#78939d';ctx.beginPath();ctx.moveTo(left,top);ctx.lineTo(left,height-bottom);ctx.lineTo(width-right,height-bottom);ctx.stroke();
+ ctx.strokeStyle='#087a73';ctx.lineWidth=2.8;ctx.lineJoin='round';ctx.beginPath();r.curve.forEach((pt,i)=>{let x=X(pt.used),y=Y(pt.pa);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke();
+ for(const [name,pt,color] of [['AQL',r.paql,'#2876ac'],['LQ',r.plq,'#c47433'],['P',r.evalp,'#7045a0']]){
+  const x=X(pt.used),y=Y(pt.pa);ctx.strokeStyle=color;ctx.lineWidth=1;ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(x,Y(0));ctx.lineTo(x,y);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,4.4,0,Math.PI*2);ctx.fill();
+ }
+ ctx.fillStyle='#496475';ctx.textAlign='center';ctx.fillText(T.xaxis,left+w/2,height-8);
+ ctx.save();ctx.translate(10,top+h/2);ctx.rotate(-Math.PI/2);ctx.fillText(T.yaxis,0,0);ctx.restore();
+}
+function calc(){try{last=solve(read());$('error').hidden=true;$('results').hidden=false;render(last)}catch(e){last=null;$('results').hidden=true;$('error').hidden=false;$('error').textContent=e.message}}
+function reset(){const v={model:'hyp',N:1000,n:80,ac:2,d:1,p:2,aql:1,lq:5,max:12};for(const [k,x] of Object.entries(v))$(k).value=String(x);calc()}
+function report(includeCurve=false){if(!last)return [];const r=last;const a=[[T.model,T[r.model]],[T.lot,r.N,T.sample,r.n,T.accept,r.ac,T.observed,r.d,T.decision,r.pass?T.passed:T.fail],[T.producer,pct(r.alpha),T.consumer,pct(r.beta)],[],[T.point,T.requested,T.used,T.defects,T.paccept,T.preject]];
+ for(const [name,pt] of [[T.est,r.evalp],['AQL',r.paql],['LQ',r.plq]])a.push([name,qual(pt.req),qual(pt.used),pt.D??'',pct(pt.pa),pct(pt.pr)]);
+ if(includeCurve){a.push([],['OC',T.requested,T.used,T.defects,T.paccept,T.preject]);for(const pt of r.curve)a.push(['OC',pt.req,pt.used,pt.D??'',pt.pa,pt.pr])}return a;
+}
+async function copy(text){try{await navigator.clipboard.writeText(text);$('status').textContent=T.done}catch(e){$('status').textContent=T.badCopy}}
+function init(){document.querySelectorAll('[data-t]').forEach(el=>el.textContent=T[el.dataset.t]);for(const s of T.instructions)$('rules').append(make('li',s));$('form').onsubmit=e=>{e.preventDefault();calc()};$('reset').onclick=reset;
+ $('copy').onclick=()=>last&&copy(report().map(v=>v.join('\t')).join('\n'));$('csv').onclick=()=>{if(!last)return;let csv='\ufeff'+report(true).map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n');let url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})),a=make('a');a.href=url;a.download='sampling-inspection-oc-curve.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+ $('print').onclick=()=>window.print();$('link').onclick=()=>copy(document.querySelector('link[rel=canonical]').href);window.addEventListener('resize',draw);reset()}
+init();
+</script><div id="sl-ga4-settings-wrap"><button id="sl-ga4-settings" type="button">방문 통계 설정 변경</button></div>
+<div id="sl-ga4-panel" role="region" aria-labelledby="sl-ga4-title" hidden>
+<strong id="sl-ga4-title">방문 통계 수집 안내</strong>
+<p>사이트 개선을 위해 Google Analytics 방문 통계를 사용할 수 있습니다. 동의는 선택이며, 계산기에 입력한 값이나 계산 결과는 보내지 않습니다. 쿠키 및 기기·브라우저 정보 등은 Google에서 처리될 수 있습니다. 동의 후에도 언제든 설정에서 거부할 수 있습니다. <a href="https://policies.google.com/technologies/partner-sites?hl=ko" target="_blank" rel="noopener noreferrer">Google의 데이터 사용 안내</a></p>
+<div id="sl-ga4-buttons"><button id="sl-ga4-yes" type="button">통계 수집 동의</button><button id="sl-ga4-no" type="button">동의하지 않음</button></div>
+</div>
+<script id="sl-ga4-script">
+(function(){
+'use strict';
+const id='G-GMFG57W4MH', key='smart-life-tools-analytics-v1';
+const page="https://hoonkj.github.io/sampling-inspection-calculator/", title="샘플링 검사 및 OC 곡선 계산기 | Quality Engineering Tools";
+const panel=document.getElementById('sl-ga4-panel');
+let started=false;
+function read(){try{return localStorage.getItem(key)}catch(e){return null}}
+function save(choice){try{localStorage.setItem(key,choice)}catch(e){}}
+function sanitizedPage(){
+ const url=new URL(page), query=new URLSearchParams(location.search);
+ const allowed={utm_source:['threads','naver','instagram','google','producthunt','reddit','hackernews','chatgpt'],utm_medium:['social','blog','organic','referral'],utm_campaign:['portal','launch']};
+ for(const name of Object.keys(allowed)){
+  const value=query.get(name);
+  if(allowed[name].includes(value))url.searchParams.set(name,value);
+ }
+ return url.href;
+}
+function sanitizedReferrer(){
+ try{const ref=new URL(document.referrer);return ['https:','http:'].includes(ref.protocol)?ref.origin+'/':''}catch(e){return ''}
+}
+function start(){
+ if(started)return;
+ started=true;
+ window['ga-disable-'+id]=false;
+ window.dataLayer=window.dataLayer||[];
+ function gtag(){window.dataLayer.push(arguments)}
+ gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+ gtag('js',new Date());
+ gtag('config',id,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,page_location:sanitizedPage(),page_referrer:sanitizedReferrer(),page_title:title});
+ gtag('event','page_view',{page_location:sanitizedPage(),page_referrer:sanitizedReferrer(),page_title:title,send_to:id});
+ const tag=document.createElement('script');tag.async=true;tag.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.appendChild(tag);
+}
+function setChoice(choice){
+ save(choice);
+ panel.hidden=true;
+ if(choice==='yes'){start();return}
+ window['ga-disable-'+id]=true;
+ if(started)location.reload();
+}
+const choice=read();
+window['ga-disable-'+id]=choice!=='yes';
+if(choice==='yes')start();
+else if(choice!=='no')panel.hidden=false;
+document.getElementById('sl-ga4-yes').addEventListener('click',()=>setChoice('yes'));
+document.getElementById('sl-ga4-no').addEventListener('click',()=>setChoice('no'));
+document.getElementById('sl-ga4-settings').addEventListener('click',()=>{panel.hidden=false;document.getElementById('sl-ga4-yes').focus()});
+window.addEventListener('storage',e=>{
+ if(e.key!==key&&e.key!==null)return;
+ const choice=read();
+ if(choice==='yes'){panel.hidden=true;start()}
+ else{window['ga-disable-'+id]=true;if(started)location.reload();else panel.hidden=choice==='no'}
+});
+})();
+</script></body></html>
